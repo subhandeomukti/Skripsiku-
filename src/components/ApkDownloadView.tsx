@@ -229,7 +229,7 @@ export function ApkDownloadView({ activeThesis, chapters = {} }: ApkDownloadView
                   </p>
                 </div>
                 <img
-                  src="/assets/aistudio/Ikon_Aplikasi_SkripsiKu_Akademik_dfce2169.png"
+                  src="/assets/aistudio/Ikon_SkripsiKu__Topi_Wisuda_dan_Buku_bdbd8e32.png"
                   alt="Ikon SkripsiKu Android"
                   className="w-20 h-20 rounded-2xl shrink-0 border border-white/20 shadow-lg object-cover"
                 />
@@ -327,7 +327,7 @@ export function ApkDownloadView({ activeThesis, chapters = {} }: ApkDownloadView
                   </p>
                 </div>
                 <img
-                  src="/assets/aistudio/Ikon_Aplikasi_SkripsiKu_Akademik_dfce2169.png"
+                  src="/assets/aistudio/Ikon_SkripsiKu__Topi_Wisuda_dan_Buku_bdbd8e32.png"
                   alt="Ikon SkripsiKu iOS"
                   className="w-20 h-20 rounded-2xl shrink-0 border border-white/20 shadow-lg object-cover"
                 />
@@ -393,7 +393,7 @@ export function ApkDownloadView({ activeThesis, chapters = {} }: ApkDownloadView
           <div className="glass-panel rounded-3xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4 min-w-0">
               <img
-                src="/assets/aistudio/Ikon_Aplikasi_SkripsiKu_Akademik_dfce2169.png"
+                src="/assets/aistudio/Ikon_SkripsiKu__Topi_Wisuda_dan_Buku_bdbd8e32.png"
                 alt="Ikon Launcher SkripsiKu di Android & iOS"
                 className="w-16 h-16 rounded-2xl border border-white/20 shadow-md shrink-0 object-cover"
               />
@@ -530,12 +530,12 @@ export function ApkDownloadView({ activeThesis, chapters = {} }: ApkDownloadView
           </div>
 
           <div
-            className={`w-full max-w-[350px] bg-gradient-to-b from-[#172B1F] via-[#102017] to-[#0B1610] border-[3px] border-white/20 shadow-[0_28px_60px_rgba(0,0,0,0.65)] overflow-hidden flex flex-col relative ${
+            className={`w-full max-w-[350px] bg-gradient-to-b from-[#3B5954] via-[#26433E] to-[#172E2A] border-[3px] border-white/30 shadow-[0_28px_60px_rgba(0,0,0,0.55)] overflow-hidden flex flex-col relative ${
               platform === 'ios' ? 'rounded-[42px]' : 'rounded-[30px]'
             }`}
           >
             <div
-              className="w-44 h-44 rounded-full bg-[#B9CCA6]/20 blur-3xl absolute -top-10 -right-10 pointer-events-none"
+              className="w-44 h-44 rounded-full bg-[#B9CFC8]/25 blur-3xl absolute -top-10 -right-10 pointer-events-none"
               aria-hidden="true"
             />
 
@@ -557,7 +557,7 @@ export function ApkDownloadView({ activeThesis, chapters = {} }: ApkDownloadView
               {previewScreen === 'welcome' && (
                 <div className="glass-panel rounded-3xl p-6 my-auto text-center space-y-4 animate-glass-enter">
                   <img
-                    src="/assets/aistudio/Ikon_Aplikasi_SkripsiKu_Akademik_dfce2169.png"
+                    src="/assets/aistudio/Ikon_SkripsiKu__Topi_Wisuda_dan_Buku_bdbd8e32.png"
                     alt="Ikon SkripsiKu"
                     className="w-16 h-16 rounded-2xl mx-auto border border-white/20 shadow-lg object-cover"
                   />
@@ -700,8 +700,8 @@ export function ApkDownloadView({ activeThesis, chapters = {} }: ApkDownloadView
                 </div>
               )}
 
-              {/* Floating Glass Bottom Dock inside Mockup */}
-              <div className="glass-panel rounded-[22px] p-1.5 grid grid-cols-4 gap-1 mt-4">
+              {/* Signature White & Deep-Teal Floating Pill Dock inside Mockup */}
+              <div className="floating-nav-pill rounded-full p-1 flex items-center justify-between gap-1 mt-4">
                 {[
                   { id: 'welcome' as const, label: 'Welcome', Icon: Sparkles },
                   { id: 'editor' as const, label: 'Bab', Icon: BookOpen },
@@ -715,12 +715,14 @@ export function ApkDownloadView({ activeThesis, chapters = {} }: ApkDownloadView
                       key={tab.id}
                       type="button"
                       onClick={() => setPreviewScreen(tab.id)}
-                      className={`flex flex-col items-center justify-center py-1.5 rounded-2xl cursor-pointer transition-all duration-150 ${
-                        active ? 'bg-[#CFE0BE] text-[#0E1E14] font-semibold' : 'text-[#AFC2B2]'
+                      className={`flex items-center justify-center gap-1 py-1.5 rounded-full cursor-pointer transition-all duration-150 ${
+                        active
+                          ? 'bg-[#0D2E2A] text-white px-3 font-semibold flex-1'
+                          : 'text-[#133A35] w-9'
                       }`}
                     >
-                      <Icon className="w-3.5 h-3.5" />
-                      <span className="text-[9px] mt-0.5">{tab.label}</span>
+                      <Icon className="w-3.5 h-3.5 shrink-0" />
+                      {active && <span className="text-[10px] truncate">{tab.label}</span>}
                     </button>
                   );
                 })}

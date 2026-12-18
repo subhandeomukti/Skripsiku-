@@ -2140,7 +2140,7 @@ Aturan wajib SVG:
         "public",
         "assets",
         "aistudio",
-        "Ikon_Aplikasi_SkripsiKu_Akademik_dfce2169.png"
+        "Ikon_SkripsiKu__Topi_Wisuda_dan_Buku_bdbd8e32.png"
       );
       if (fs.existsSync(iconPath)) {
         return fs.readFileSync(iconPath);
@@ -2154,7 +2154,7 @@ Aturan wajib SVG:
   // 7. Downloadable Android TWA / Capacitor APK Project Bundle (.zip)
   app.get("/api/apk/package", (req, res) => {
     const appUrl = process.env.APP_URL || `${req.protocol}://${req.get("host")}`;
-    const iconUrl = `${appUrl}/assets/aistudio/Ikon_Aplikasi_SkripsiKu_Akademik_dfce2169.png`;
+    const iconUrl = `${appUrl}/assets/aistudio/Ikon_SkripsiKu__Topi_Wisuda_dan_Buku_bdbd8e32.png`;
     const files: Array<{ name: string; content: string | Buffer }> = [
       {
         name: "SkripsiKu-Android-Builder/README-BUILD-APK.md",
@@ -2169,9 +2169,9 @@ Aturan wajib SVG:
             name: "SkripsiKu",
             launcherName: "SkripsiKu",
             display: "standalone",
-            themeColor: "#122218",
-            navigationColor: "#0F1E15",
-            backgroundColor: "#0F1E15",
+            themeColor: "#223C38",
+            navigationColor: "#223C38",
+            backgroundColor: "#223C38",
             enableNotifications: false,
             startUrl: "/",
             iconUrl,

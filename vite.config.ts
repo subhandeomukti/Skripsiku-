@@ -25,8 +25,8 @@ export default defineConfig(() => {
           short_name: 'SkripsiKu',
           description:
             'Manajemen bab skripsi Abstrak–Bab V, template kampus, pencarian jurnal global & SINTA, audit daftar pustaka, parafrase AI anti-plagiasi, dan ekspor Word.',
-          theme_color: '#122218',
-          background_color: '#0F1E15',
+          theme_color: '#223C38',
+          background_color: '#223C38',
           display: 'standalone',
           orientation: 'any',
           start_url: '/',

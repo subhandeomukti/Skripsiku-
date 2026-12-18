@@ -62,26 +62,26 @@ export function buildShareDownloadHtml({ appUrl, apkUrl = '' }: ShareHtmlOptions
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#faf6ec;
+  --bg:#eef3f1;
   --card:#ffffff;
-  --ink:#17281d;
-  --mute:#56675b;
-  --g:#1f5c3a;
-  --g-ink:#faf6ec;
-  --line:#e4ddcb;
+  --ink:#0e2d29;
+  --mute:#45625d;
+  --g:#0d2e2a;
+  --g-ink:#f3f7f5;
+  --line:#d2dfdb;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#122218;
-    --card:#1b3023;
-    --ink:#eef3ea;
-    --mute:#a9bcae;
-    --g:#cfe0be;
-    --g-ink:#0e1e14;
-    --line:#2d4836;
+    --bg:#223c38;
+    --card:#2d4b46;
+    --ink:#f1f6f4;
+    --mute:#bfd2cc;
+    --g:#e3efe9;
+    --g-ink:#0d2e2a;
+    --line:rgba(255,255,255,0.2);
     color-scheme:dark;
   }
 }
@@ -107,14 +107,14 @@ h2{font-size:1.35rem;margin:44px 0 12px}
   height:96px;
   margin:0 auto 18px;
   border-radius:24px;
-  background:#122218;
-  border:1px solid #2d4836;
-  color:#cfe0be;
+  background:#0d0e0d;
+  border:1px solid rgba(255,255,255,0.25);
+  overflow:hidden;
   display:grid;
   place-items:center;
-  font:600 34px Lora,Georgia,serif;
-  box-shadow:0 14px 32px rgba(0,0,0,0.16);
+  box-shadow:0 14px 32px rgba(0,0,0,0.24);
 }
+.icon img{width:100%;height:100%;object-fit:cover;display:block}
 .hero p{max-width:560px;margin:0 auto;color:var(--mute)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
 .btn{
@@ -212,7 +212,7 @@ footer{
   </nav>
 
   <section class="hero">
-    <div class="icon">Sk</div>
+    <div class="icon"><img src="${escapeHtmlAttr(cleanAppUrl)}/pwa-192x192.png" alt="Logo SkripsiKu" width="96" height="96"></div>
     <h1>SkripsiKu</h1>
     <p>Workspace penulisan Skripsi (Bab I–V), Makalah otomatis dari unggah cover (tanpa Abstrak), serta Jurnal SINTA ber-DOI aktif dengan ekspor Word (.docx).</p>
     <div class="actions">

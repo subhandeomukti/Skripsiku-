@@ -396,39 +396,44 @@ function SkripsiKuShell() {
   };
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[#0F1E15] text-[#F2F6EE] relative">
-      {/* Ambient Botanical Forest Background Layers (Compositor-only) */}
+    <div className="min-h-dvh flex flex-col text-[#F1F6F4] relative">
+      {/* Ambient Misty Eucalyptus-Teal Atmosphere */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10" aria-hidden="true">
         <div
-          className="w-[520px] h-[520px] rounded-full bg-[#3A6345]/35 blur-[110px] absolute -top-40 -left-24 animate-ambient-drift"
+          className="w-[540px] h-[540px] rounded-full bg-[#8AA9A0]/25 blur-[120px] absolute -top-44 -left-24 animate-ambient-drift"
         />
         <div
-          className="w-[460px] h-[460px] rounded-full bg-[#9BB686]/15 blur-[110px] absolute top-1/3 -right-28 animate-ambient-drift"
+          className="w-[480px] h-[480px] rounded-full bg-[#B9CFC8]/20 blur-[120px] absolute top-1/4 -right-28 animate-ambient-drift"
           style={{ animationDelay: '-5s' }}
         />
         <div
-          className="w-[420px] h-[420px] rounded-full bg-[#24432F]/45 blur-[100px] absolute bottom-0 left-1/4 animate-ambient-drift"
+          className="w-[440px] h-[440px] rounded-full bg-[#102A26]/55 blur-[110px] absolute bottom-0 left-1/4 animate-ambient-drift"
           style={{ animationDelay: '-9s' }}
         />
       </div>
 
-      {/* Strict 3-Zone Frosted Glass Top Bar */}
-      <header className="bg-[#122319]/80 backdrop-blur-xl border-b border-white/10 sticky top-0 z-30 pt-safe">
+      {/* Strict 3-Zone Frosted Mist Top Bar */}
+      <header className="bg-[#23413C]/78 backdrop-blur-xl border-b border-white/15 sticky top-0 z-30 pt-safe">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-14 md:h-16 flex items-center justify-between gap-3 md:gap-8">
-          {/* Zone 1: Single-element brand wordmark */}
+          {/* Zone 1: Official Graduation-Cap S Logo + SkripsiKu Wordmark */}
           <button
             type="button"
             onClick={() => {
               setShowWelcome(false);
               setActiveTab('dashboard');
             }}
-            className="font-serif text-2xl font-semibold tracking-tight text-[#F2F6EE] whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2.5 text-xl font-bold tracking-tight text-[#F1F6F4] whitespace-nowrap shrink-0 cursor-pointer"
           >
-            SkripsiKu
+            <img
+              src="/assets/aistudio/Ikon_SkripsiKu__Topi_Wisuda_dan_Buku_bdbd8e32.png"
+              alt="Logo SkripsiKu"
+              className="w-8 h-8 rounded-xl border border-white/25 object-cover shadow-sm"
+            />
+            <span>SkripsiKu</span>
           </button>
 
           {/* Zone 2: Concise single-line nav links */}
-          <nav className="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-medium text-[#AFC2B2]">
+          <nav className="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-medium text-[#BFD2CC]">
             {DESKTOP_NAV_ITEMS.map((item) => {
               const isActive = activeTab === item.id && !(showWelcome && item.id === 'dashboard');
               return (
@@ -441,8 +446,8 @@ function SkripsiKuShell() {
                   }}
                   className={`py-1 whitespace-nowrap shrink-0 transition-colors border-b-2 cursor-pointer ${
                     isActive
-                      ? 'text-[#CFE0BE] border-[#CFE0BE] font-semibold'
-                      : 'text-[#AFC2B2] border-transparent hover:text-[#F2F6EE]'
+                      ? 'text-white border-white font-semibold'
+                      : 'text-[#BFD2CC] border-transparent hover:text-white'
                   }`}
                 >
                   {item.label}
@@ -482,7 +487,7 @@ function SkripsiKuShell() {
 
       {(workspaceError || exportError) && (
         <div className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 pt-4">
-          <div className="p-3 rounded-xl bg-red-950/60 border border-red-400/30 text-xs text-red-200 flex items-center justify-between gap-2">
+          <div className="p-3 rounded-2xl bg-red-950/65 border border-red-300/35 text-xs text-red-100 flex items-center justify-between gap-2">
             <span>{exportError || workspaceError}</span>
             {exportError && (
               <button
@@ -502,16 +507,16 @@ function SkripsiKuShell() {
       </main>
 
       {/* Clean Footer with Developer Attribution & Mobile App Action */}
-      <footer className="bg-[#0D1A12]/80 backdrop-blur-md border-t border-white/10 mt-12 pb-28 md:pb-0">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#AFC2B2]">
+      <footer className="bg-[#18302C]/85 backdrop-blur-md border-t border-white/15 mt-12 pb-28 md:pb-0">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#C1D4CE]">
           <div className="space-y-1">
-            <div className="font-semibold text-[#F2F6EE]">
+            <div className="font-semibold text-[#F1F6F4]">
               SkripsiKu — Developer: Subhan Deo Mukti
             </div>
-            <div className="flex flex-wrap items-center gap-2 text-[#89A08E]">
+            <div className="flex flex-wrap items-center gap-2 text-[#9EB5AE]">
               <a
                 href="mailto:subhandeomukti@gmail.com"
-                className="inline-flex items-center gap-1 hover:text-[#CFE0BE] transition-colors"
+                className="inline-flex items-center gap-1 hover:text-white transition-colors"
               >
                 <Mail className="w-3.5 h-3.5" />
                 <span>subhandeomukti@gmail.com</span>
@@ -534,7 +539,7 @@ function SkripsiKuShell() {
                 setActiveTab('dashboard');
                 setShowWelcome(true);
               }}
-              className="hover:text-[#F2F6EE] cursor-pointer min-h-[40px]"
+              className="hover:text-white cursor-pointer min-h-[40px]"
             >
               Menu Welcome
             </button>
@@ -545,7 +550,7 @@ function SkripsiKuShell() {
                 setShowWelcome(false);
                 setActiveTab('apk');
               }}
-              className="inline-flex items-center gap-1.5 font-medium text-[#CFE0BE] hover:underline cursor-pointer min-h-[40px]"
+              className="inline-flex items-center gap-1.5 font-medium text-[#E0EFEA] hover:underline cursor-pointer min-h-[40px]"
             >
               <Smartphone className="w-3.5 h-3.5" />
               <span>Aplikasi Android & iOS</span>
@@ -557,7 +562,7 @@ function SkripsiKuShell() {
                 setShowWelcome(false);
                 setActiveTab('templates');
               }}
-              className="hover:text-[#F2F6EE] cursor-pointer min-h-[40px]"
+              className="hover:text-white cursor-pointer min-h-[40px]"
             >
               Pedoman Kampus
             </button>
@@ -566,7 +571,7 @@ function SkripsiKuShell() {
               <button
                 type="button"
                 onClick={() => void logoutUser()}
-                className="inline-flex items-center gap-1 text-[#AFC2B2] hover:text-red-300 cursor-pointer min-h-[40px]"
+                className="inline-flex items-center gap-1 text-[#C1D4CE] hover:text-red-200 cursor-pointer min-h-[40px]"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Keluar</span>
@@ -576,14 +581,14 @@ function SkripsiKuShell() {
         </div>
       </footer>
 
-      {/* Floating Frosted Glass Android & iOS Bottom Dock (hides automatically during virtual keyboard input) */}
+      {/* Signature White Capsule Floating Dock with Deep Pine-Teal Active Pill (matching Image 1) */}
       <nav
         aria-label="Navigasi Mobile Android dan iOS"
         className={`md:hidden fixed bottom-0 left-0 right-0 z-40 px-3 pb-safe pointer-events-none transition-all duration-200 ${
           isMobileKeyboardOpen ? 'translate-y-24 opacity-0' : 'translate-y-0 opacity-100'
         }`}
       >
-        <div className="glass-panel rounded-[26px] grid grid-cols-5 items-center h-16 px-1.5 pointer-events-auto">
+        <div className="floating-nav-pill max-w-md mx-auto rounded-full flex items-center justify-between gap-1 p-1.5 pointer-events-auto">
           {MOBILE_DOCK_ITEMS.map((item) => {
             const Icon = item.Icon;
             const isActive = activeTab === item.id && !(showWelcome && item.id === 'dashboard');
@@ -595,16 +600,17 @@ function SkripsiKuShell() {
                   setShowWelcome(false);
                   setActiveTab(item.id);
                 }}
-                className={`flex flex-col items-center justify-center min-h-[48px] mx-0.5 rounded-2xl transition-all duration-150 active:scale-95 cursor-pointer ${
+                aria-label={item.mobileLabel}
+                className={`flex items-center justify-center gap-1.5 min-h-[44px] rounded-full transition-all duration-200 active:scale-95 cursor-pointer whitespace-nowrap ${
                   isActive
-                    ? 'bg-[#CFE0BE] text-[#0E1E14] font-semibold shadow-sm'
-                    : 'text-[#AFC2B2] hover:text-[#F2F6EE]'
+                    ? 'bg-[#0D2E2A] text-white px-4 font-semibold shadow-sm flex-1 max-w-[132px]'
+                    : 'text-[#133A35] hover:bg-[#0D2E2A]/10 w-11 px-2 shrink-0'
                 }`}
               >
-                <Icon className="w-[18px] h-[18px]" />
-                <span className="text-[10px] tracking-tight mt-0.5 whitespace-nowrap">
-                  {item.mobileLabel}
-                </span>
+                <Icon className="w-[18px] h-[18px] shrink-0" />
+                {isActive && (
+                  <span className="text-xs tracking-tight truncate">{item.mobileLabel}</span>
+                )}
               </button>
             );
           })}
