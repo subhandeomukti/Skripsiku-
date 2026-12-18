@@ -1,0 +1,339 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isThesisOwner(thesisId) {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/theses/$(thesisId)) &&
+        get(/databases/$(database)/documents/theses/$(thesisId)).data.ownerId == request.auth.uid;
+    }
+
+    function isThesisOwnerAfter(thesisId) {
+      return isSignedIn() &&
+        existsAfter(/databases/$(database)/documents/theses/$(thesisId)) &&
+        getAfter(/databases/$(database)/documents/theses/$(thesisId)).data.ownerId == request.auth.uid;
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'email', 'university', 'faculty', 'program', 'nim', 'createdAt', 'updatedAt']) &&
+        data.uid is string && data.uid == userId && data.uid == request.auth.uid &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
+        (!('university' in data) || (data.university is string && data.university.size() <= 160)) &&
+        (!('faculty' in data) || (data.faculty is string && data.faculty.size() <= 160)) &&
+        (!('program' in data) || (data.program is string && data.program.size() <= 160)) &&
+        (!('nim' in data) || (data.nim is string && data.nim.size() <= 40)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCustomTemplate(data, userId, templateId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'name', 'shortName', 'citationStyle', 'referenceMode',
+          'fontFamily', 'fontSizePt', 'lineSpacing', 'paperSize', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerId', 'name', 'shortName', 'city', 'citationStyle', 'referenceMode',
+          'fontFamily', 'fontSizePt', 'lineSpacing', 'marginTop', 'marginLeft',
+          'marginBottom', 'marginRight', 'paperSize', 'columnCount', 'highlightsText', 'sectionGuide',
+          'sourceFileName', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id is string && data.id == templateId && isValidId(data.id) && data.id.size() <= 64 &&
+        data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 160 &&
+        data.shortName is string && data.shortName.size() >= 1 && data.shortName.size() <= 40 &&
+        data.citationStyle in ['APA7', 'IEEE', 'Chicago', 'Harvard'] &&
+        data.referenceMode in ['sitasi', 'catatan_kaki'] &&
+        data.fontFamily is string && data.fontFamily.size() >= 1 && data.fontFamily.size() <= 80 &&
+        data.fontSizePt is int && data.fontSizePt >= 8 && data.fontSizePt <= 24 &&
+        (data.lineSpacing is float || data.lineSpacing is int) && data.lineSpacing >= 1 && data.lineSpacing <= 3 &&
+        data.paperSize in ['A4', 'Letter'] &&
+        (!('columnCount' in data) || (data.columnCount is int && data.columnCount in [1, 2])) &&
+        (!('city' in data) || (data.city is string && data.city.size() <= 80)) &&
+        (!('marginTop' in data) || ((data.marginTop is float || data.marginTop is int) && data.marginTop >= 0.5 && data.marginTop <= 10)) &&
+        (!('marginLeft' in data) || ((data.marginLeft is float || data.marginLeft is int) && data.marginLeft >= 0.5 && data.marginLeft <= 10)) &&
+        (!('marginBottom' in data) || ((data.marginBottom is float || data.marginBottom is int) && data.marginBottom >= 0.5 && data.marginBottom <= 10)) &&
+        (!('marginRight' in data) || ((data.marginRight is float || data.marginRight is int) && data.marginRight >= 0.5 && data.marginRight <= 10)) &&
+        (!('highlightsText' in data) || (data.highlightsText is string && data.highlightsText.size() <= 2000)) &&
+        (!('sectionGuide' in data) || (data.sectionGuide is string && data.sectionGuide.size() <= 4000)) &&
+        (!('sourceFileName' in data) || (data.sourceFileName is string && data.sourceFileName.size() <= 160)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidThesis(data, thesisId) {
+      return data.keys().hasAll(['id', 'ownerId', 'title', 'authorName', 'templateId', 'citationStyle', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'id', 'ownerId', 'docType', 'referenceMode', 'title', 'subtitle', 'authorName', 'nim',
+          'university', 'faculty', 'department', 'advisor1', 'advisor2',
+          'year', 'templateId', 'citationStyle', 'abstractKeywords',
+          'coverLogoDataUrl', 'coverLogoSizePx', 'coverLogoPosition',
+          'paperSize', 'marginTop', 'marginLeft', 'marginBottom', 'marginRight',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.id is string && data.id == thesisId && isValidId(data.id) &&
+        data.ownerId is string && data.ownerId == request.auth.uid &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 350 &&
+        data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 120 &&
+        data.templateId is string && isValidId(data.templateId) && data.templateId.size() <= 64 &&
+        data.citationStyle in ['APA7', 'IEEE', 'Chicago', 'Harvard'] &&
+        (!('docType' in data) || data.docType in ['skripsi', 'makalah', 'jurnal']) &&
+        (!('referenceMode' in data) || data.referenceMode in ['sitasi', 'catatan_kaki']) &&
+        (!('subtitle' in data) || (data.subtitle is string && data.subtitle.size() <= 350)) &&
+        (!('nim' in data) || (data.nim is string && data.nim.size() <= 40)) &&
+        (!('university' in data) || (data.university is string && data.university.size() <= 160)) &&
+        (!('faculty' in data) || (data.faculty is string && data.faculty.size() <= 160)) &&
+        (!('department' in data) || (data.department is string && data.department.size() <= 160)) &&
+        (!('advisor1' in data) || (data.advisor1 is string && data.advisor1.size() <= 160)) &&
+        (!('advisor2' in data) || (data.advisor2 is string && data.advisor2.size() <= 160)) &&
+        (!('year' in data) || (data.year is string && data.year.size() <= 10)) &&
+        (!('abstractKeywords' in data) || (data.abstractKeywords is string && data.abstractKeywords.size() <= 300)) &&
+        (!('coverLogoDataUrl' in data) || (data.coverLogoDataUrl is string && data.coverLogoDataUrl.size() <= 220000)) &&
+        (!('coverLogoSizePx' in data) || (data.coverLogoSizePx is int && data.coverLogoSizePx >= 40 && data.coverLogoSizePx <= 200)) &&
+        (!('coverLogoPosition' in data) || data.coverLogoPosition in ['above_title', 'below_title', 'below_author']) &&
+        (!('paperSize' in data) || data.paperSize in ['A4', 'Letter']) &&
+        (!('marginTop' in data) || ((data.marginTop is float || data.marginTop is int) && data.marginTop >= 0.5 && data.marginTop <= 10)) &&
+        (!('marginLeft' in data) || ((data.marginLeft is float || data.marginLeft is int) && data.marginLeft >= 0.5 && data.marginLeft <= 10)) &&
+        (!('marginBottom' in data) || ((data.marginBottom is float || data.marginBottom is int) && data.marginBottom >= 0.5 && data.marginBottom <= 10)) &&
+        (!('marginRight' in data) || ((data.marginRight is float || data.marginRight is int) && data.marginRight >= 0.5 && data.marginRight <= 10)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidChapter(data, thesisId, chapterId) {
+      return data.keys().hasAll(['chapterKey', 'thesisId', 'ownerId', 'title', 'content', 'wordCount', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['chapterKey', 'thesisId', 'ownerId', 'title', 'content', 'footnotesText', 'wordCount', 'status', 'notes', 'createdAt', 'updatedAt']) &&
+        data.chapterKey in ['kata_pengantar', 'daftar_isi', 'abstrak', 'bab1', 'bab2', 'bab3', 'bab4', 'bab5'] &&
+        data.chapterKey == chapterId &&
+        data.thesisId is string && data.thesisId == thesisId &&
+        data.ownerId is string && data.ownerId == request.auth.uid &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+        data.content is string && data.content.size() <= 200000 &&
+        (!('footnotesText' in data) || (data.footnotesText is string && data.footnotesText.size() <= 25000)) &&
+        data.wordCount is int && data.wordCount >= 0 && data.wordCount <= 50000 &&
+        data.status in ['draft', 'review', 'final'] &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 2000)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidReference(data, thesisId, refId) {
+      return data.keys().hasAll(['id', 'thesisId', 'ownerId', 'title', 'authors', 'year', 'sourceType', 'auditStatus', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'id', 'thesisId', 'ownerId', 'title', 'authors', 'year',
+          'journal', 'volume', 'issue', 'pages', 'doi', 'url',
+          'publisherCity', 'directQuote',
+          'sintaRank', 'sourceType', 'auditStatus', 'auditNotes',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.id is string && data.id == refId && isValidId(data.id) &&
+        data.thesisId is string && data.thesisId == thesisId &&
+        data.ownerId is string && data.ownerId == request.auth.uid &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 400 &&
+        data.authors is string && data.authors.size() >= 1 && data.authors.size() <= 400 &&
+        data.year is string && data.year.size() >= 2 && data.year.size() <= 10 &&
+        data.sourceType in ['journal', 'conference', 'book', 'thesis', 'website'] &&
+        data.auditStatus in ['unchecked', 'valid', 'warning', 'error'] &&
+        (!('journal' in data) || (data.journal is string && data.journal.size() <= 250)) &&
+        (!('volume' in data) || (data.volume is string && data.volume.size() <= 40)) &&
+        (!('issue' in data) || (data.issue is string && data.issue.size() <= 40)) &&
+        (!('pages' in data) || (data.pages is string && data.pages.size() <= 40)) &&
+        (!('doi' in data) || (data.doi is string && data.doi.size() <= 160)) &&
+        (!('url' in data) || (data.url is string && data.url.size() <= 500)) &&
+        (!('publisherCity' in data) || (data.publisherCity is string && data.publisherCity.size() <= 100)) &&
+        (!('directQuote' in data) || (data.directQuote is string && data.directQuote.size() <= 1500)) &&
+        (!('sintaRank' in data) || (data.sintaRank is string && data.sintaRank.size() <= 32)) &&
+        (!('auditNotes' in data) || (data.auditNotes is string && data.auditNotes.size() <= 600)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidDiagram(data, thesisId, diagramId) {
+      return data.keys().hasAll(['id', 'thesisId', 'ownerId', 'title', 'diagramType', 'svgMarkup', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'thesisId', 'ownerId', 'title', 'diagramType', 'svgMarkup', 'createdAt', 'updatedAt']) &&
+        data.id is string && data.id == diagramId && isValidId(data.id) &&
+        data.thesisId is string && data.thesisId == thesisId &&
+        data.ownerId is string && data.ownerId == request.auth.uid &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+        data.diagramType is string && data.diagramType.size() >= 1 && data.diagramType.size() <= 64 &&
+        data.svgMarkup is string && data.svgMarkup.size() >= 10 && data.svgMarkup.size() <= 150000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // 4. Collection Rules
+    match /users/{userId}/private/profile {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow create: if isValidId(userId) && isVerifiedUser() && isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && isVerifiedUser() && isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'email', 'university', 'faculty', 'program', 'nim', 'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isOwner(userId);
+    }
+
+    match /users/{userId}/customTemplates/{templateId} {
+      allow get: if isValidId(userId) && isValidId(templateId) && isOwner(userId);
+      allow list: if isValidId(userId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+      allow create: if isValidId(userId) && isValidId(templateId) && isVerifiedUser() && isOwner(userId) &&
+        isValidCustomTemplate(incoming(), userId, templateId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && isValidId(templateId) && isVerifiedUser() && isOwner(userId) &&
+        isValidCustomTemplate(incoming(), userId, templateId) &&
+        incoming().id == existing().id &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'shortName', 'city', 'citationStyle', 'referenceMode',
+          'fontFamily', 'fontSizePt', 'lineSpacing', 'marginTop', 'marginLeft',
+          'marginBottom', 'marginRight', 'paperSize', 'columnCount', 'highlightsText',
+          'sectionGuide', 'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isValidId(templateId) && isOwner(userId);
+    }
+
+    match /theses/{thesisId} {
+      allow get: if isValidId(thesisId) && isSignedIn() && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isValidId(thesisId) && isVerifiedUser() &&
+        isValidThesis(incoming(), thesisId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(thesisId) && isVerifiedUser() && existing().ownerId == request.auth.uid &&
+        isValidThesis(incoming(), thesisId) &&
+        incoming().id == existing().id &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'docType', 'referenceMode', 'title', 'subtitle', 'authorName', 'nim', 'university',
+            'faculty', 'department', 'advisor1', 'advisor2', 'year',
+            'abstractKeywords', 'coverLogoDataUrl', 'coverLogoSizePx', 'coverLogoPosition',
+            'paperSize', 'marginTop', 'marginLeft', 'marginBottom', 'marginRight',
+            'updatedAt'
+          ]) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'templateId', 'citationStyle', 'referenceMode', 'paperSize',
+            'marginTop', 'marginLeft', 'marginBottom', 'marginRight', 'updatedAt'
+          ])
+        );
+      allow delete: if isValidId(thesisId) && isSignedIn() && existing().ownerId == request.auth.uid;
+
+      match /chapters/{chapterId} {
+        allow get: if isValidId(thesisId) && isValidId(chapterId) && isThesisOwner(thesisId) && existing().ownerId == request.auth.uid;
+        allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(thesisId) && isValidId(chapterId) && isVerifiedUser() &&
+          isValidChapter(incoming(), thesisId, chapterId) &&
+          (isThesisOwner(thesisId) || isThesisOwnerAfter(thesisId)) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time;
+        allow update: if isValidId(thesisId) && isValidId(chapterId) && isVerifiedUser() &&
+          isValidChapter(incoming(), thesisId, chapterId) &&
+          isThesisOwner(thesisId) &&
+          existing().ownerId == request.auth.uid &&
+          incoming().chapterKey == existing().chapterKey &&
+          incoming().thesisId == existing().thesisId &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'content', 'footnotesText', 'wordCount', 'notes', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          );
+        allow delete: if isValidId(thesisId) && isValidId(chapterId) && isThesisOwner(thesisId) && existing().ownerId == request.auth.uid;
+      }
+
+      match /references/{refId} {
+        allow get: if isValidId(thesisId) && isValidId(refId) && isThesisOwner(thesisId) && existing().ownerId == request.auth.uid;
+        allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(thesisId) && isValidId(refId) && isVerifiedUser() &&
+          isValidReference(incoming(), thesisId, refId) &&
+          (isThesisOwner(thesisId) || isThesisOwnerAfter(thesisId)) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time;
+        allow update: if isValidId(thesisId) && isValidId(refId) && isVerifiedUser() &&
+          isValidReference(incoming(), thesisId, refId) &&
+          isThesisOwner(thesisId) &&
+          existing().ownerId == request.auth.uid &&
+          incoming().id == existing().id &&
+          incoming().thesisId == existing().thesisId &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'authors', 'year', 'journal', 'volume', 'issue',
+              'pages', 'doi', 'url', 'publisherCity', 'directQuote',
+              'sintaRank', 'sourceType', 'updatedAt'
+            ]) ||
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'auditStatus', 'auditNotes', 'updatedAt'
+            ])
+          );
+        allow delete: if isValidId(thesisId) && isValidId(refId) && isThesisOwner(thesisId) && existing().ownerId == request.auth.uid;
+      }
+
+      match /diagrams/{diagramId} {
+        allow get: if isValidId(thesisId) && isValidId(diagramId) && isThesisOwner(thesisId) && existing().ownerId == request.auth.uid;
+        allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(thesisId) && isValidId(diagramId) && isVerifiedUser() &&
+          isValidDiagram(incoming(), thesisId, diagramId) &&
+          (isThesisOwner(thesisId) || isThesisOwnerAfter(thesisId)) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time;
+        allow update: if isValidId(thesisId) && isValidId(diagramId) && isVerifiedUser() &&
+          isValidDiagram(incoming(), thesisId, diagramId) &&
+          isThesisOwner(thesisId) &&
+          existing().ownerId == request.auth.uid &&
+          incoming().id == existing().id &&
+          incoming().thesisId == existing().thesisId &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'diagramType', 'svgMarkup', 'updatedAt']);
+        allow delete: if isValidId(thesisId) && isValidId(diagramId) && isThesisOwner(thesisId) && existing().ownerId == request.auth.uid;
+      }
+    }
+  }
+}

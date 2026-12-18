@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#122218" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="SkripsiKu" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>SkripsiKu — Workspace Penulisan Skripsi & Riset Akademik</title>
+    <meta
+      name="description"
+      content="Platform penulisan skripsi cerdas dengan manajemen bab Abstrak sampai Bab V, pedoman template kampus, pencarian jurnal global & SINTA, audit daftar pustaka bebas eror, parafrase AI anti-plagiasi, dan ekspor Word (.docx)."
+    />
+    <meta property="og:title" content="SkripsiKu — Workspace Penulisan Skripsi & Riset Akademik" />
+    <meta
+      property="og:description"
+      content="Platform penulisan skripsi cerdas dengan manajemen bab Abstrak sampai Bab V, pedoman template kampus, pencarian jurnal global & SINTA, audit daftar pustaka bebas eror, parafrase AI anti-plagiasi, dan ekspor Word (.docx)."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/pwa-192x192.png" />
+    <script>
+      (function () {
+        window.__skripsikuDeferredPrompt = null;
+        window.__skripsikuAppInstalled = false;
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          window.__skripsikuDeferredPrompt = e;
+          window.dispatchEvent(new Event('skripsiku-pwa-prompt-ready'));
+        });
+        window.addEventListener('appinstalled', function () {
+          window.__skripsikuDeferredPrompt = null;
+          window.__skripsikuAppInstalled = true;
+          window.dispatchEvent(new Event('skripsiku-pwa-installed'));
+        });
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#0F1E15] text-[#F2F6EE] antialiased selection:bg-[#CFE0BE]/30 selection:text-[#F2F6EE]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "SkripsiKu",
+  "description": "Platform penulisan skripsi cerdas dengan manajemen bab Abstrak sampai Bab V, pedoman template kampus, pencarian jurnal global dan terindeks SINTA, audit daftar pustaka bebas eror, parafrase AI anti-plagiasi, studio diagram berlapis, dan ekspor otomatis ke Word (.docx).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

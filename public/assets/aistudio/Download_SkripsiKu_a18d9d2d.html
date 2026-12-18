@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Download SkripsiKu</title>
+<meta name="claude:search" content="Halaman unduh SkripsiKu, workspace penulisan skripsi. Pengunjung bisa mengunduh atau membuka aplikasi dan membaca daftar fiturnya. Tampilan hijau gelap seperti lembar naskah.">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6ec;--card:#fff;--ink:#17281d;--mute:#56675b;--g:#1f5c3a;--line:#e4ddcb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#122218;--card:#1b3023;--ink:#eef3ea;--mute:#a9bcae;--g:#8fd0a5;--line:#2d4836;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 'Plus Jakarta Sans',system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:20px}
+nav{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+nav b{margin-right:auto;font:600 20px Lora,serif}
+a{color:var(--g)}
+h1,h2{font-family:Lora,Georgia,serif}
+h1{font-size:2.6rem}h2{margin:44px 0 12px}
+.hero{text-align:center;padding-top:40px}
+.icon{width:96px;height:96px;margin:0 auto 16px;border-radius:24px;background:#122218;color:#d9b86c;display:grid;place-items:center;font:600 34px Lora,serif}
+p,li,td{color:var(--mute)}
+.btn{display:inline-block;margin-top:20px;padding:15px 36px;border-radius:99px;background:var(--g);color:var(--bg);font-weight:600;text-decoration:none}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--line)}
+ul,ol{padding-left:22px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<nav><b>SkripsiKu</b><a href="#fitur">Fitur</a><a href="#pasang">Cara pasang</a><a href="#faq">FAQ</a></nav>
+<div class="hero">
+<div class="icon">Sk</div>
+<h1>SkripsiKu</h1>
+<p>Workspace penulisan skripsi dari Abstrak sampai Bab V, lengkap dengan pencarian jurnal dan ekspor Word.</p>
+<a class="btn" id="apk" href="https://skripsiku17.ai.studio/" target="_blank" rel="noopener">Buka SkripsiKu</a>
+</div>
+<h2>Detail aplikasi</h2>
+<table>
+<tr><th>Nama</th><td>SkripsiKu</td></tr>
+<tr><th>Kategori</th><td>Pendidikan</td></tr>
+<tr><th>Untuk</th><td>Mahasiswa yang sedang menyusun skripsi</td></tr>
+<tr><th>Format ekspor</th><td>Word (.docx)</td></tr>
+</table>
+<h2 id="fitur">Fitur</h2>
+<table>
+<tr><th>Manajemen bab</th><td>Abstrak sampai Bab V dengan pedoman template kampus.</td></tr>
+<tr><th>Cari jurnal</th><td>Jurnal global dan SINTA.</td></tr>
+<tr><th>Audit pustaka</th><td>Memeriksa kesalahan daftar pustaka.</td></tr>
+<tr><th>Parafrase AI</th><td>Membantu menulis ulang kalimat. Tetap periksa hasil dan cantumkan sumber.</td></tr>
+</table>
+<h2 id="pasang">Cara pasang</h2>
+<ol id="steps"><li>Ketuk “Buka SkripsiKu”.</li><li>Di Chrome, buka menu titik tiga.</li><li>Pilih “Tambahkan ke layar utama”.</li></ol>
+<h2 id="faq">Pertanyaan umum</h2>
+<details><summary>Apa itu SkripsiKu?</summary><p>Aplikasi untuk membantu menyusun skripsi dan riset akademik.</p></details>
+<details><summary>Apakah hasilnya bisa dibuka di Word?</summary><p>Bisa, naskah dapat diekspor ke .docx.</p></details>
+<details><summary>Apakah parafrase AI menjamin bebas plagiasi?</summary><p>Tidak ada jaminan. Cek ulang naskah dan tulis sumber kutipanmu.</p></details>
+<footer>SkripsiKu</footer>
+</main>
+<script>
+// Isi dengan link file APK kamu
+var APK_URL = "";
+if (APK_URL) {
+  var a = document.getElementById("apk");
+  a.href = APK_URL; a.textContent = "Download APK";
+  document.getElementById("steps").innerHTML = "<li>Ketuk “Download APK”.</li><li>Buka file yang terunduh.</li><li>Izinkan pemasangan dari sumber ini jika diminta, lalu ketuk Instal.</li>";
+}
+</script>
+</body>
+</html>

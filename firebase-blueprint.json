@@ -1,0 +1,174 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private academic profile for an authenticated student or researcher.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "university": { "type": "string", "maxLength": 160 },
+        "faculty": { "type": "string", "maxLength": 160 },
+        "program": { "type": "string", "maxLength": 160 },
+        "nim": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "CustomTemplate": {
+      "title": "CustomTemplate",
+      "description": "User-uploaded campus or journal formatting template extracted from DOCX/PDF.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "shortName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "city": { "type": "string", "maxLength": 80 },
+        "citationStyle": { "type": "string", "enum": ["APA7", "IEEE", "Chicago", "Harvard"] },
+        "referenceMode": { "type": "string", "enum": ["sitasi", "catatan_kaki"] },
+        "fontFamily": { "type": "string", "maxLength": 80 },
+        "fontSizePt": { "type": "integer" },
+        "lineSpacing": { "type": "number" },
+        "marginTop": { "type": "number" },
+        "marginLeft": { "type": "number" },
+        "marginBottom": { "type": "number" },
+        "marginRight": { "type": "number" },
+        "paperSize": { "type": "string", "enum": ["A4", "Letter"] },
+        "columnCount": { "type": "integer" },
+        "highlightsText": { "type": "string", "maxLength": 2000 },
+        "sectionGuide": { "type": "string", "maxLength": 4000 },
+        "sourceFileName": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "shortName", "citationStyle", "referenceMode", "fontFamily", "fontSizePt", "lineSpacing", "paperSize", "createdAt", "updatedAt"]
+    },
+    "Thesis": {
+      "title": "Thesis",
+      "description": "A thesis or academic paper (makalah) project belonging to a single authenticated owner.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "docType": { "type": "string", "enum": ["skripsi", "makalah", "jurnal"] },
+        "referenceMode": { "type": "string", "enum": ["sitasi", "catatan_kaki"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 350 },
+        "subtitle": { "type": "string", "maxLength": 350 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "nim": { "type": "string", "maxLength": 40 },
+        "university": { "type": "string", "maxLength": 160 },
+        "faculty": { "type": "string", "maxLength": 160 },
+        "department": { "type": "string", "maxLength": 160 },
+        "advisor1": { "type": "string", "maxLength": 160 },
+        "advisor2": { "type": "string", "maxLength": 160 },
+        "year": { "type": "string", "maxLength": 10 },
+        "templateId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "citationStyle": { "type": "string", "enum": ["APA7", "IEEE", "Chicago", "Harvard"] },
+        "abstractKeywords": { "type": "string", "maxLength": 300 },
+        "coverLogoDataUrl": { "type": "string", "maxLength": 220000 },
+        "coverLogoSizePx": { "type": "integer" },
+        "coverLogoPosition": { "type": "string", "enum": ["above_title", "below_title", "below_author"] },
+        "paperSize": { "type": "string", "enum": ["A4", "Letter"] },
+        "marginTop": { "type": "number" },
+        "marginLeft": { "type": "number" },
+        "marginBottom": { "type": "number" },
+        "marginRight": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "authorName", "templateId", "citationStyle", "createdAt", "updatedAt"]
+    },
+    "ThesisChapter": {
+      "title": "ThesisChapter",
+      "description": "Individual chapter or paper section document inside a thesis or makalah.",
+      "type": "object",
+      "properties": {
+        "chapterKey": { "type": "string", "enum": ["kata_pengantar", "daftar_isi", "abstrak", "bab1", "bab2", "bab3", "bab4", "bab5"] },
+        "thesisId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "content": { "type": "string", "maxLength": 200000 },
+        "footnotesText": { "type": "string", "maxLength": 25000 },
+        "wordCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["draft", "review", "final"] },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chapterKey", "thesisId", "ownerId", "title", "content", "wordCount", "status", "createdAt", "updatedAt"]
+    },
+    "ThesisReference": {
+      "title": "ThesisReference",
+      "description": "Saved bibliographic reference entry belonging to a thesis or makalah.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "thesisId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "authors": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "year": { "type": "string", "minLength": 2, "maxLength": 10 },
+        "journal": { "type": "string", "maxLength": 250 },
+        "volume": { "type": "string", "maxLength": 40 },
+        "issue": { "type": "string", "maxLength": 40 },
+        "pages": { "type": "string", "maxLength": 40 },
+        "doi": { "type": "string", "maxLength": 160 },
+        "url": { "type": "string", "maxLength": 500 },
+        "publisherCity": { "type": "string", "maxLength": 100 },
+        "directQuote": { "type": "string", "maxLength": 1500 },
+        "sintaRank": { "type": "string", "maxLength": 32 },
+        "sourceType": { "type": "string", "enum": ["journal", "conference", "book", "thesis", "website"] },
+        "auditStatus": { "type": "string", "enum": ["unchecked", "valid", "warning", "error"] },
+        "auditNotes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "thesisId", "ownerId", "title", "authors", "year", "sourceType", "auditStatus", "createdAt", "updatedAt"]
+    },
+    "ThesisDiagram": {
+      "title": "ThesisDiagram",
+      "description": "Editable layered SVG diagram saved for a thesis or makalah.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "thesisId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "diagramType": { "type": "string", "maxLength": 64 },
+        "svgMarkup": { "type": "string", "minLength": 10, "maxLength": 150000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "thesisId", "ownerId", "title", "diagramType", "svgMarkup", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/profile": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "PII-isolated private profile document readable and writable only by the owner."
+    },
+    "/users/{userId}/customTemplates/{templateId}": {
+      "schema": { "$ref": "#/entities/CustomTemplate" },
+      "description": "Custom campus or journal templates uploaded by the authenticated user."
+    },
+    "/theses/{thesisId}": {
+      "schema": { "$ref": "#/entities/Thesis" },
+      "description": "Top-level thesis or makalah project documents owned by a specific authenticated user."
+    },
+    "/theses/{thesisId}/chapters/{chapterId}": {
+      "schema": { "$ref": "#/entities/ThesisChapter" },
+      "description": "Thesis chapter or makalah section manuscripts scoped to parent project owner."
+    },
+    "/theses/{thesisId}/references/{refId}": {
+      "schema": { "$ref": "#/entities/ThesisReference" },
+      "description": "Bibliography entries and audit states scoped to parent project owner."
+    },
+    "/theses/{thesisId}/diagrams/{diagramId}": {
+      "schema": { "$ref": "#/entities/ThesisDiagram" },
+      "description": "Editable layered SVG diagrams saved for the project."
+    }
+  }
+}
